@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stats Musicales</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+</head>
+<body>
+  <h1>Base de Datos de Estadísticas Musicales: B4XT3R_SW4T</h1>
+  <p>Panel de control y registro continuo de métricas y hábitos de escucha.</p>
+  <p>Datos a fecha del 15 de noviembre de 2026 (inicio de "De Siempre": 9 de octubre de 2022).</p>
+
+  <div>
+    <button id="btn-4sem" type="button">4 semanas</button>
+    <button id="btn-6meses" type="button">6 meses</button>
+    <button id="btn-2026" type="button">2026</button>
+    <button id="btn-siempre" type="button">De siempre</button>
+  </div>
+
+  <h2 id="titulo-resumen">4 semanas — Resumen General</h2>
+  <ul id="lista-resumen"></ul>
+<button id="btn-copiar-resumen" type="button">Copiar resumen del periodo</button>
+  <span id="estado-copia" aria-live="polite"></span>
+  <div id="resumen-periodo" class="period-summary" aria-live="polite"></div>
+  <div id="destacados-periodo" class="highlights-grid" aria-label="Destacados del periodo"></div>  <h2 id="titulo-canciones">4 semanas — Top 25 Canciones</h2>
+  <div class="table-toolbar">
+  <input type="search" id="filtro-canciones" class="table-search" placeholder="Filtrar canción o artista..." aria-label="Filtrar canciones">
+  <button type="button" id="limpiar-canciones" class="table-clear-btn" hidden>Limpiar</button>
+  <span id="contador-canciones" class="table-count"></span>
+</div>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Nombre de la Canción</th>
+        <th>Artista(s)</th>
+        <th>Reproducciones</th>
+        <th>Minutos de Escucha</th>
+        <th>Min / Repro</th>
+      </tr>
+    </thead>
+    <tbody id="cuerpo-canciones"></tbody>
+  </table>
+  <div class="chart-box" data-chart-target="canciones">
+  <div class="chart-header">
+    <h3 class="chart-title" id="titulo-grafico-canciones">Gráfico de canciones</h3>
+    <div class="chart-tabs" role="group" aria-label="Métrica del gráfico de canciones">
+      <button type="button" class="chart-tab is-active" data-metric="reproducciones">Reproducciones</button>
+      <button type="button" class="chart-tab" data-metric="minutos">Minutos</button>
+      <button type="button" class="chart-tab" data-metric="ratio">Min / Repro</button>
+    </div>
+  </div>
+  <div class="chart-body" id="grafico-canciones"></div>
+</div>
+
+  <h2 id="titulo-artistas">4 semanas — Top 25 Artistas</h2>
+  <div class="table-toolbar">
+  <input type="search" id="filtro-artistas" class="table-search" placeholder="Filtrar artista..." aria-label="Filtrar artistas">
+  <button type="button" id="limpiar-artistas" class="table-clear-btn" hidden>Limpiar</button>
+  <span id="contador-artistas" class="table-count"></span>
+</div>
+  <p id="resultado-promedio"></p>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Artista</th>
+        <th>Reproducciones</th>
+        <th>Minutos de Escucha</th>
+        <th>Min / Repro</th>
+      </tr>
+    </thead>
+    <tbody id="cuerpo-artistas"></tbody>
+  </table>
+  <div class="chart-box" data-chart-target="artistas">
+  <div class="chart-header">
+    <h3 class="chart-title" id="titulo-grafico-artistas">Gráfico de artistas</h3>
+    <div class="chart-tabs" role="group" aria-label="Métrica del gráfico de artistas">
+      <button type="button" class="chart-tab is-active" data-metric="reproducciones">Reproducciones</button>
+      <button type="button" class="chart-tab" data-metric="minutos">Minutos</button>
+      <button type="button" class="chart-tab" data-metric="ratio">Min / Repro</button>
+    </div>
+  </div>
+  <div class="chart-body" id="grafico-artistas"></div>
+</div>
+<section id="about-dev" class="dev-section" aria-label="Sobre el desarrollador">
+    <h2>Sobre el desarrollador</h2>
+    <p class="dev-bio">
+      <strong>Baxter Mingueza</strong> cursa el grado en <strong>Gestión de Información y Contenidos Digitales</strong> en la Universidad de Zaragoza, con formación previa en el Bachillerato Mixto. Apasionado de la música y vinculado al atletismo, utiliza este proyecto para adentrarse en la programación y explorar el desarrollo de software de forma práctica.
+    </p>
+  </section>
+  <section id="changelog" class="changelog-section">
+    <h2>Historial de actualizaciones</h2>
+    <p class="changelog-intro">Registro de versiones, fechas y cambios principales del proyecto.</p>
+    
+    <details class="version-card">
+      <summary class="version-header">
+        <span class="version-tag">v2.5.0</span>
+        <span class="version-title-inline">Tarjetas de destacados del periodo y filtrado rápido en tablas</span>
+        <time datetime="2026-11-27T17:23">27/11/2026 · 17:23</time>
+        <span class="toggle-btn" aria-hidden="true"></span>
+      </summary>
+      <div class="version-body">
+        <ul>
+          <li>Añadido el bloque <strong>Destacados del periodo</strong> con los líderes en reproducciones, minutos y ratio <strong>Min / Repro</strong> tanto en canciones como en artistas.</li>
+          <li>Incorporado filtrado en tiempo real con contador de resultados y botón de limpiar en las tablas de <strong>Canciones</strong> y <strong>Artistas</strong>, sincronizado al cambiar de periodo.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="version-card">
+      <summary class="version-header">
+        <span class="version-tag">v2.4.2</span>
+        <span class="version-title-inline">Comparativa vs #1 en gráficos, responsive y paridad en tablas</span>
+        <time datetime="2026-11-27T17:06">27/11/2026 · 17:06</time>
+        <span class="toggle-btn" aria-hidden="true"></span>
+      </summary>
+      <div class="version-body">
+        <ul>
+          <li>Añadida en los gráficos la etiqueta de porcentaje respecto al líder (<strong>Líder</strong> / <strong>% del #1</strong>) y microinteracciones al pasar el cursor.</li>
+          <li>Mejorada la adaptación en pantallas estrechas con filas de gráfico apiladas, ajuste de la barra de periodo y desplazamiento horizontal fluido.</li>
+          <li>Ajustada la tabla de artistas para igualar su ancho total y ritmo visual al de la tabla de canciones.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="version-card">
+      <summary class="version-header">
+        <span class="version-tag">v2.4.1</span>
+        <span class="version-title-inline">Cálculo de ratio en artistas y limpieza de botón</span>
+        <time datetime="2026-11-27T16:58">27/11/2026 · 16:58</time>
+        <span class="toggle-btn" aria-hidden="true"></span>
+      </summary>
+      <div class="version-body">
+        <ul>
+          <li>Corregido el cálculo de <strong>Min / Repro</strong> en la tabla y los gráficos de artistas para que refleje los valores reales en todos los periodos.</li>
+          <li>Eliminado el botón sin función <em>«Ver promedio #1»</em> de la sección de artistas.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="version-card">
+      <summary class="version-header">
+        <span class="version-tag">v2.4.0</span>
+        <span class="version-title-inline">Unificación de estado y sincronización de periodos</span>
+        <time datetime="2026-11-27T16:51">27/11/2026 · 16:51</time>
+        <span class="toggle-btn" aria-hidden="true"></span>
+      </summary>
+      <div class="version-body">
+        <ul>
+          <li>Unificado <code>app.js</code> para mantener sincronizados el <strong>Resumen General</strong>, las <strong>tablas</strong>, la <strong>barra de resumen del periodo</strong> y los <strong>gráficos</strong> desde la carga inicial.</li>
+          <li>Corregida la detección de claves de periodo (incluyendo <code>4 semanas</code> y <code>6 meses</code>) para evitar desfases al cambiar de rango temporal o recargar la página.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="version-card">
+      <summary class="version-header">
+        <span class="version-tag">v2.3.0</span>
+        <span class="version-title-inline">Tipografías, espaciados y micro-detalles</span>
+        <time datetime="2026-11-27T15:32">27/11/2026 · 15:32</time>
+        <span class="toggle-btn" aria-hidden="true"></span>
+      </summary>
+      <div class="version-body">
+        <ul>
+          <li>Aplicada <strong>tipografía tabular</strong> en columnas y cifras numéricas para facilitar la lectura vertical.</li>
+          <li>Ajustado el <strong>espaciado entre secciones</strong> y el <em>letter-spacing</em> de encabezados para dar mayor respiro visual.</li>
+          <li>Añadida <strong>scrollbar discreta</strong> en modo oscuro y transiciones suaves al cambiar de métrica.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="version-card">
+      <summary class="version-header">
+        <span class="version-tag">v2.2.0</span>
+        <span class="version-title-inline">Navegación y ritmo de la página</span>
+        <time datetime="2026-11-27T15:28">27/11/2026 · 15:28</time>
+        <span class="toggle-btn" aria-hidden="true"></span>
+      </summary>
+      <div class="version-body">
+        <ul>
+          <li>Añadida <strong>franja de resumen del periodo activo</strong> con reproducciones, minutos y media general del Top 25.</li>
+          <li>Incorporado <strong>botón flotante para subir arriba</strong> con desplazamiento suave al hacer scroll.</li>
+          <li>Reforzado el destaque visual del selector de periodo activo.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="version-card">
+      <summary class="version-header">
+        <span class="version-tag">v2.1.0</span>
+        <span class="version-title-inline">Pulido en tablas y gráficos</span>
+        <time datetime="2026-11-27T15:26">27/11/2026 · 15:26</time>
+        <span class="toggle-btn" aria-hidden="true"></span>
+      </summary>
+      <div class="version-body">
+        <ul>
+          <li>Añadido <strong>destacado cromático para el Top 3</strong> tanto en las filas de las tablas como en los gráficos.</li>
+          <li>Mejorada la respuesta visual al pasar el cursor (<code>hover</code>) con desplazamiento sutil y fondo reactivo.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="version-card">
+      <summary class="version-header">
+        <span class="version-tag">v2.0.0</span>
+        <span class="version-title-inline">Sistema de gráficos interactivos por métrica</span>
+        <time datetime="2026-11-27T15:21">27/11/2026 · 15:21</time>
+        <span class="toggle-btn" aria-hidden="true"></span>
+      </summary>
+      <div class="version-body">
+        <ul>
+          <li>Añadidos <strong>gráficos de barras horizontales</strong> independientes debajo de las tablas de canciones y artistas.</li>
+          <li>Implementado selector individual de métrica en cada gráfico para alternar entre <strong>Reproducciones</strong>, <strong>Minutos</strong> y <strong>Min / Repro</strong>, con reordenación automática y código de color diferenciado.</li>
+          <li>Sincronización dinámica con los filtros de periodo (<strong>4 semanas</strong>, <strong>6 meses</strong>, <strong>2026</strong> y <strong>De siempre</strong>) y botón desplegable entre Top 10 y el listado completo de 25 elementos.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="version-card">
+      <summary class="version-header">
+        <span class="version-tag">v1.2.5</span>
+        <span class="version-title-inline">Biografía profesional actualizada</span>
+        <time datetime="2026-11-27T11:18">27/11/2026 · 11:18</time>
+        <span class="toggle-btn" aria-hidden="true"></span>
+      </summary>
+      <div class="version-body">
+        <ul>
+          <li>Redactada la biografía de <strong>Sobre el desarrollador</strong> con formación académica, enfoque en programación, atletismo y afición musical.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="version-card">
+      <summary class="version-header">
+        <span class="version-tag">v1.2.4</span>
+        <span class="version-title-inline">Biografía breve en sobre el desarrollador</span>
+        <time datetime="2026-11-27T11:15">27/11/2026 · 11:15</time>
+        <span class="toggle-btn" aria-hidden="true"></span>
+      </summary>
+      <div class="version-body">
+        <ul>
+          <li>Ampliada la sección <strong>Sobre el desarrollador</strong> con una pequeña biografía personal y de enfoque del proyecto.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="version-card">
+      <summary class="version-header">
+        <span class="version-tag">v1.2.3</span>
+        <span class="version-title-inline">Sección sobre el desarrollador</span>
+        <time datetime="2026-11-27T11:13">27/11/2026 · 11:13</time>
+        <span class="toggle-btn" aria-hidden="true"></span>
+      </summary>
+      <div class="version-body">
+        <ul>
+          <li>Añadida la sección <strong>Sobre el desarrollador</strong> con presentación y puntos clave del proyecto.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="version-card">
+      <summary class="version-header">
+        <span class="version-tag">v1.2.2</span>
+        <span class="version-title-inline">Autoría actualizada en el pie técnico</span>
+        <time datetime="2026-11-27T11:12">27/11/2026 · 11:12</time>
+        <span class="toggle-btn" aria-hidden="true"></span>
+      </summary>
+      <div class="version-body">
+        <ul>
+          <li>Actualizado el campo de autoría en el pie de página a <strong>Baxter Mingueza</strong>.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="version-card">
+      <summary class="version-header">
+        <span class="version-tag">v1.2.1</span>
+        <span class="version-title-inline">Título de pestaña e icono actualizado</span>
+        <time datetime="2026-11-27T11:09">27/11/2026 · 11:09</time>
+        <span class="toggle-btn" aria-hidden="true"></span>
+      </summary>
+      <div class="version-body">
+        <ul>
+          <li>Actualizado el título del documento en <code>index.html</code> a <strong>Stats Musicales</strong> e incorporado el icono en la pestaña del navegador.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="version-card">
+      <summary class="version-header">
+        <span class="version-tag">v1.2.0</span>
+        <span class="version-title-inline">Copia rápida del resumen por periodo</span>
+        <time datetime="2026-11-27T10:58">27/11/2026 · 10:58</time>
+        <span class="toggle-btn" aria-hidden="true"></span>
+      </summary>
+      <div class="version-body">
+        <ul>
+          <li>Añadido botón para copiar al portapapeles un resumen del periodo activo (resumen general y #1 de canciones y artistas) con indicador visual temporal.</li>
+          <li>Sincronización del periodo activo con los botones de filtro en <code>app.js</code>.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="version-card">
+      <summary class="version-header">
+        <span class="version-tag">v1.1.3</span>
+        <span class="version-title-inline">Limpieza de etiquetas duplicadas en el historial</span>
+        <time datetime="2026-11-27T10:51">27/11/2026 · 10:51</time>
+        <span class="toggle-btn" aria-hidden="true"></span>
+      </summary>
+      <div class="version-body">
+        <ul>
+          <li>Eliminación de bloques y elementos <code>&lt;li&gt;</code> duplicados/anidados en <code>index.html</code> para igualar el formato de todas las tarjetas desplegables.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="version-card">
+      <summary class="version-header">
+        <span class="version-tag">v1.1.2</span>
+        <span class="version-title-inline">Historial de versiones desplegable</span>
+        <time datetime="2026-11-27T10:37">27/11/2026 · 10:37</time>
+        <span class="toggle-btn" aria-hidden="true"></span>
+      </summary>
+      <div class="version-body">
+        <ul>
+          <li>Bloques de versión independientes y plegables con <code>&lt;details&gt;</code> y <code>&lt;summary&gt;</code>, cerrados por defecto para mantener la vista limpia.</li>
+        </ul>
+      </div>
+    </details>
+  
+    <details class="version-card">
+      <summary class="version-header">
+        <span class="version-tag">v1.1.1</span>
+        <span class="version-title-inline">Pie de página técnico y de autoría</span>
+        <time datetime="2026-11-27T10:26">27/11/2026 · 10:26</time>
+        <span class="toggle-btn" aria-hidden="true"></span>
+      </summary>
+      <div class="version-body">
+        <ul>
+          <li>Incorporación del elemento <code>&lt;footer&gt;</code> con información del proyecto, versión, autoría, arquitectura local y fecha/hora de actualización.</li>
+          <li>Estilizado básico del pie de página en <code>styles.css</code> para separarlo visualmente del contenido principal.</li>
+        </ul>
+      </div>
+    </details>
+
+<details class="version-card">
+      <summary class="version-header">
+        <span class="version-tag">v1.1.0</span>
+        <span class="version-title-inline">Separación de datos y corrección de carga</span>
+        <time datetime="2026-11-27T10:24">27/11/2026 · 10:24</time>
+        <span class="toggle-btn" aria-hidden="true"></span>
+      </summary>
+      <div class="version-body">
+        <ul>
+          <li>Extracción del bloque <code>datos</code> a un archivo independiente <code>datos.js</code>.</li>
+          <li>Corrección de llave/corchete faltante al mover los datos y enlace de <code>datos.js</code> en <code>index.html</code> antes de <code>app.js</code> para resolver el error <code>datos is not defined</code>.</li>
+          <li>Verificación de que las tablas y el cambio de periodos vuelven a funcionar sin errores en consola.</li>
+        </ul>
+      </div>
+    </details>
+
+<details class="version-card">
+      <summary class="version-header">
+        <span class="version-tag">v1.0.0</span>
+        <span class="version-title-inline">Lanzamiento oficial estable</span>
+        <time datetime="2026-11-27">27/11/2026</time>
+        <span class="toggle-btn" aria-hidden="true"></span>
+      </summary>
+      <div class="version-body">
+        <ul>
+          <li>Limpieza de filas de encabezado duplicadas en las tablas de canciones y artistas.</li>
+          <li>Alineación correcta de la columna <strong>Min / Repro</strong> en ambas tablas.</li>
+          <li>Verificación del cambio entre los cuatro periodos y el cálculo del promedio del #1.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+<footer class="site-footer" aria-label="Información técnica del proyecto">
+    <div class="footer-grid">
+      <div class="footer-cell">
+        <span class="footer-label">Proyecto</span>
+        <span class="footer-value">Stats Música Local</span>
+      </div>
+      <div class="footer-cell">
+        <span class="footer-label">Versión</span>
+        <span class="footer-value" id="footer-version">v1.2.0</span>
+      </div>
+      <div class="footer-cell">
+        <span class="footer-label">Autoría</span>
+        <span class="footer-value">Baxter Mingueza</span>
+      </div>
+      <div class="footer-cell">
+        <span class="footer-label">Arquitectura</span>
+        <span class="footer-value">HTML5 · CSS3 · JS local</span>
+      </div>
+      <div class="footer-cell">
+        <span class="footer-label">Datos</span>
+        <span class="footer-value">Estadísticas personales</span>
+      </div>
+      <div class="footer-cell">
+        <span class="footer-label">Última actualización</span>
+        <time class="footer-value" id="footer-updated">27/11/2026 · 10:58</time>
+      </div>
+    </div>
+  </footer>
+
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
+  <button type="button" id="btn-subir-arriba" class="back-to-top" aria-label="Subir arriba" title="Subir arriba">↑</button>
+</body>
+</html>
